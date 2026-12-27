@@ -1,0 +1,82 @@
+@font-face { font-family: Inter; src: url(assets/inter-regular.woff) format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Inter; src: url(assets/inter-semibold.woff) format("woff"); font-weight: 600; font-display: swap; }
+
+/* Colours are taken from the dawn artwork: night grass, stone lettering, the sun behind the basket. */
+:root {
+  --night: #070a06; --grass: #10150d; --line: #2a3123;
+  --stone: #ece4d8; --mist: #a9ad9f; --sun: #ff9a3d;
+  --page: 72rem; --side: clamp(1.25rem, 4vw, 3rem);
+}
+* { box-sizing: border-box; margin: 0; }
+html { color-scheme: dark; scroll-behavior: smooth; }
+body { font: 400 1.0625rem/1.6 Inter, system-ui, sans-serif; background: var(--night); color: var(--stone); -webkit-text-size-adjust: 100%; }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: var(--sun); text-underline-offset: .2em; }
+a:focus-visible, video:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+h1, h2, h3 { font-weight: 600; line-height: 1.15; text-wrap: balance; }
+h2 { font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem); letter-spacing: -.02em; }
+h3 { font-size: 1.1875rem; }
+p { text-wrap: pretty; }
+
+.wrap { max-width: var(--page); margin-inline: auto; padding-inline: var(--side); }
+section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.intro { max-width: 40rem; margin-top: 1rem; color: var(--mist); }
+
+/* Opening picture */
+.hero { padding: 0 0 clamp(2rem, 5vw, 4rem); text-align: center; }
+.hero picture img { width: 100%; }
+.hero picture { display: block; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+.hero .line { font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.25rem); font-weight: 600; line-height: 1.2; letter-spacing: -.015em; max-width: 24ch; margin: .5rem auto 0; text-wrap: balance; }
+.hero .when { margin-top: .75rem; color: var(--mist); }
+.button { display: inline-block; margin-top: 1.5rem; padding: .8rem 1.5rem; border-radius: .5rem; background: var(--sun); color: #1c0f02; font-weight: 600; text-decoration: none; }
+.button:hover { background: #ffb067; }
+
+.trailer { padding-top: 0; }
+.trailer video { width: 100%; aspect-ratio: 16 / 9; border-radius: .75rem; background: #000; }
+
+.band { background: var(--grass); border-block: 1px solid var(--line); }
+.flight { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.flight img, .bag img { border-radius: .75rem; }
+.facts { margin-top: 2rem; display: grid; gap: 1.25rem; }
+.facts dt { font-weight: 600; }
+.facts dd { color: var(--mist); }
+
+.courses { list-style: none; padding: 0; margin-top: 2.5rem; display: grid; gap: 2rem 1.5rem; }
+.courses img { width: 100%; border-radius: .75rem; }
+.courses h3 { margin-top: 1rem; }
+.courses .holes { color: var(--sun); font-size: .9375rem; }
+.courses p { color: var(--mist); }
+
+.bag { margin-top: 2.5rem; display: grid; gap: 1.5rem; }
+figcaption { margin-top: .75rem; color: var(--mist); font-size: .9375rem; }
+
+.contact { max-width: 40rem; }
+.contact p { margin-top: 1rem; color: var(--mist); }
+
+footer { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--mist); font-size: .9375rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+footer .legal { flex-basis: 100%; }
+
+@media (min-width: 44rem) {
+  .courses { grid-template-columns: repeat(6, 1fr); }
+  .courses li { grid-column: span 2; }
+  .courses li:nth-child(-n+2) { grid-column: span 3; }
+}
+@media (min-width: 56rem) {
+  .flight { grid-template-columns: 1fr 1fr; }
+  .bag { grid-template-columns: 2fr 1fr; }
+  .bag figure:first-child { grid-row: span 2; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Privacy page */
+.doc { max-width: 44rem; padding-block: 2rem 4rem; }
+.doc .home { display: inline-flex; align-items: center; gap: .6rem; color: var(--stone); font-weight: 600; text-decoration: none; }
+.doc .home img { width: 2.25rem; border-radius: .5rem; }
+.doc h1 { margin-top: 2.5rem; font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem); letter-spacing: -.02em; }
+.doc .date { color: var(--mist); margin-top: .5rem; }
+.doc h2 { margin-top: 2.5rem; font-size: 1.375rem; letter-spacing: -.01em; }
+.doc p, .doc ul, .doc ol { margin-top: 1rem; }
+.doc ul, .doc ol { padding-left: 1.25rem; }
+.doc li { margin-top: .6rem; }
+.doc li::marker { color: var(--mist); }
