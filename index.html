@@ -82,6 +82,15 @@
     </div>
   </section>
 
+  <section class="studio">
+    <div class="wrap">
+      <video id="studio" muted playsinline preload="none" poster="assets/studio.webp" width="1280" height="720" aria-label="A die rolls in, lands on seven, and the name Highly Unlikely Games pops up beside it">
+        <source src="assets/studio.mp4" type="video/mp4">
+      </video>
+      <button type="button" id="studio-sound" hidden>Play with sound</button>
+    </div>
+  </section>
+
   <section>
     <div class="wrap">
       <div class="contact">
@@ -99,5 +108,17 @@
     <p class="legal">Meta Quest is a trademark of Meta Platforms, Inc.</p>
   </div>
 </footer>
+<script>
+// The studio logo rolls once, silently, when it comes into view; the button plays it again with sound.
+const roll = document.getElementById("studio"), sound = document.getElementById("studio-sound");
+sound.hidden = false;
+sound.onclick = () => { roll.muted = false; roll.currentTime = 0; roll.play(); };
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+  new IntersectionObserver((seen, watch) => {
+    if (!seen.some(s => s.isIntersecting)) return;
+    watch.disconnect();
+    roll.play().catch(() => {});
+  }, { threshold: .6 }).observe(roll);
+</script>
 </body>
 </html>

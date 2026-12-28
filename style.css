@@ -50,6 +50,13 @@ section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .bag { margin-top: 2.5rem; display: grid; gap: 1.5rem; }
 figcaption { margin-top: .75rem; color: var(--mist); font-size: .9375rem; }
 
+/* Studio logo. The band is the video's own background colour, so the picture has no edge. */
+.studio { background: #0e1309; border-block: 1px solid var(--line); padding-block: clamp(1.5rem, 4vw, 3rem); text-align: center; }
+.studio video { width: min(100%, 48rem); margin-inline: auto; }
+.studio button { padding: .5rem 1rem; border: 1px solid var(--line); border-radius: .5rem; background: none; color: var(--mist); font: inherit; font-size: .9375rem; cursor: pointer; }
+.studio button:hover { color: var(--stone); border-color: var(--mist); }
+.studio button:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+
 .contact { max-width: 40rem; }
 .contact p { margin-top: 1rem; color: var(--mist); }
 
